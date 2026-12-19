@@ -4,7 +4,7 @@ import { PREMIOS, UNIS } from './falas.js';
 import { ELENCO } from './elenco.js';
 import { apelidoCurto } from './rede.js';
 
-export const TEMPO = 25000, TETO = 50000;
+export const TEMPO = 30000, TETO = 55000;
 export const sorteia = v => v[Math.floor(Math.random() * v.length)];
 export const embaralha = v => { v = [...v]; for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; } return v; };
 export const nivelDo = d => d < 5 ? 1 : d < 10 ? 2 : d < 15 ? 3 : 4;

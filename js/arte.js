@@ -31,9 +31,9 @@ export class Px {
 }
 const K = '#1a1026';
 
-// ---------------- SILVIO ----------------
+// ---------------- CURRALO, O APRESENTADOR ----------------
 const cacheS = {};
-export function silvio({ boca = 0, olho = 0, braco = 0 } = {}) {
+export function apresentador({ boca = 0, olho = 0, braco = 0 } = {}) {
   const k = [boca, olho, braco].join(); if (cacheS[k]) return cacheS[k];
   const s = new Px(140, 160), cx = 62;
   const P = '#f0b088', P1 = '#d98c66', P2 = '#b5654a', PH = '#ffd0a8', C = '#6b3a20', C1 = '#8f5430', C2 = '#40200f', CH = '#b87a48';
@@ -63,16 +63,15 @@ export function silvio({ boca = 0, olho = 0, braco = 0 } = {}) {
   s.e(62, 93, 8, 7, '#9898b0'); s.e(60, 91, 5, 4, '#d0d0e8');
   for (let y = 87; y < 100; y += 2) for (let x = 54 + (y % 4 ? 1 : 0); x < 71; x += 2) if (s.g(x, y) === '#9898b0') s.p(x, y, '#585870');
   // cabelo de trás, orelhas, rosto
-  s.e(cx, 34, 29, 26, C2); s.e(35, 48, 5, 7, P1); s.e(89, 48, 5, 7, P2); s.p(34, 48, P2); s.p(90, 48, C2);
+  s.poly([[35, 32], [89, 32], [91, 52], [87, 56], [37, 56], [33, 52]], C2); s.e(35, 48, 5, 7, P1); s.e(89, 48, 5, 7, P2); s.p(34, 48, P2); s.p(90, 48, C2);
   s.e(cx, 46, 25, 26, P); s.poly([[38, 50], [86, 50], [82, 66], [74, 74], [50, 74], [42, 66]], P);
   s.poly([[78, 30], [87, 44], [86, 54], [82, 66], [74, 74], [66, 75], [76, 66], [80, 54]], P1, s.sobre(P));
   s.e(46, 54, 5, 4, PH, s.sobre(P)); s.e(50, 33, 9, 3, PH, s.sobre(P));
-  // cabelo penteado para trás, volumoso
-  s.poly([[34, 46], [32, 28], [38, 14], [52, 6], [70, 4], [84, 10], [92, 24], [91, 46], [87, 42], [84, 30], [74, 24], [58, 23], [46, 27], [40, 34], [38, 46]], C);
-  s.poly([[84, 12], [92, 24], [91, 46], [87, 42], [85, 30], [80, 20]], C2);
-  for (let i = 0; i < 6; i++) s.l(42 + i * 7, 25 - Math.min(i, 3), 46 + i * 7, 9 - (i > 1 && i < 5 ? 2 : 0), i % 2 ? C1 : C2);
-  s.poly([[40, 20], [50, 11], [66, 8], [64, 11], [50, 15], [42, 24]], CH); s.poly([[44, 20], [54, 14], [70, 12], [68, 14], [54, 17]], C1);
-  s.r(36, 38, 3, 11, C1); s.r(86, 38, 3, 11, C2);
+  // careca reluzente, com cabelinho só dos lados
+  s.e(cx, 33, 25, 25, P); s.poly([[74, 11], [82, 18], [87, 30], [87, 44], [81, 42], [80, 28]], P1, s.sobre(P));
+  s.e(52, 18, 9, 5, PH); s.e(50, 17, 5, 3, '#ffffff'); s.r(60, 13, 4, 2, '#ffffff');
+  s.l(50, 29, 74, 29, P1); s.l(54, 25, 70, 25, P1);
+  s.poly([[35, 32], [39, 30], [40, 40], [39, 50], [35, 48]], C); s.poly([[89, 32], [85, 30], [84, 40], [85, 50], [89, 48]], C2);
   // sobrancelhas e olhos
   const oy = braco ? -1 : 0;
   s.l(44, 38 + oy, 55, 36 + oy, C2, 2); s.l(68, 36 + oy, 79, 38 + oy, C2, 2);

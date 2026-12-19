@@ -1,8 +1,8 @@
 // Telão: comanda a partida inteira. Os celulares só mandam respostas.
 import { Jogo, TEMPO, TETO, dinheiro, sorteia } from './regras.js';
-import { PREMIOS, SILVIO, VOZ } from './falas.js';
+import { PREMIOS, BALAO, VOZ } from './falas.js';
 import { Rede } from './rede.js';
-import { silvio, palco, img, moeda, ELENCO } from './arte.js';
+import { apresentador, palco, img, moeda, ELENCO } from './arte.js';
 import * as som from './som.js';
 import qrcode from './qrcode.js';
 
@@ -43,7 +43,7 @@ function chegou(pid, m) {
   if (m.k === 'entrar') {
     const novo = !J.jog[pid]; const j = J.entrar(pid, m.nome, m.av); if (!j) return;
     j.visto = Date.now(); mandarEu(pid); publicar(); guardar(); desenharGente();
-    if (novo) { som.ligado() && som.fx.entra(); if (J.fase === 'lobby' && Math.random() < .5) balao(sorteia(SILVIO.lobby)); }
+    if (novo) { som.ligado() && som.fx.entra(); }
     return;
   }
   const j = J.jog[pid];
@@ -63,7 +63,7 @@ function chegou(pid, m) {
 
 // ---------- falas e balões
 let alvoBalao = '', letras = 0, desde = 0, falandoAte = 0, ultimaFala = '';
-function balao(t) { alvoBalao = t; letras = 0; desde = performance.now(); }
+function balao(t) { alvoBalao = t; letras = 0; desde = performance.now(); $('balao').style.fontSize = t.length > 80 ? '1.3em' : ''; }
 // as letras vão aparecendo
 setInterval(() => { if (letras >= alvoBalao.length) return; letras = Math.min(alvoBalao.length, Math.ceil((performance.now() - desde) / 26)); $('balao').textContent = alvoBalao.slice(0, letras); falandoAte = performance.now() + 250; }, 50);
 function curralo(grupo, i) {
@@ -71,42 +71,42 @@ function curralo(grupo, i) {
   return narrar(grupo + n, l[n]);
 }
 function narrar(chave, texto, grito) {
-  $('legtxt').textContent = texto; mostra('legenda', J.fase !== 'lobby'); $('legenda').classList.toggle('grito', !!grito);
+  balao(texto); $('balao').classList.toggle('grito', !!grito);
   const este = narrar.n = (narrar.n || 0) + 1;
-  return som.falar(chave, () => setTimeout(() => { if (narrar.n === este) { mostra('legenda', false); $('legenda').classList.remove('grito'); } }, 500));
+  return som.falar(chave, () => { if (narrar.n === este) $('balao').classList.remove('grito'); });
 }
 
 // ---------- fases
 function irPara(fase, ms) { J.fase = fase; inicio = Date.now(); fim = inicio + ms; encurtou = false; telas(); publicar(true); guardar(); }
 async function esperarFala(p, folga = 500) { const f = J.fase, s = inicio, d = await p; if (d && J.fase === f && s === inicio) { fim = Math.max(fim, s + d * 1000 + folga); } }
-function irLobby() { som.cancelarFala(); mostra('legenda', false); som.tocar('lobby'); for (const j of Object.values(J.jog)) j.st = 'espera'; irPara('lobby', 0); balao(sorteia(SILVIO.lobby)); for (const p in J.jog) mandarEu(p); }
+function irLobby() { som.cancelarFala(); som.tocar('lobby'); for (const j of Object.values(J.jog)) j.st = 'espera'; irPara('lobby', 0); balao(VOZ.lobby[3]); for (const p in J.jog) mandarEu(p); }
 function comecar() {
-  if (!Object.keys(J.jog).length) { balao('Ma cadê os candidatos?! Entra alguém aí!'); return; }
+  if (!Object.keys(J.jog).length) { balao('Cadê os candidatos, porra? Entra alguém aí!'); return; }
   J.comecar(); som.tocar('lobby'); som.fx.aplauso(); $('ctit').textContent = 'VAI COMEÇAR!'; $('csub').textContent = `${Object.keys(J.jog).length} no jogo. Prêmio máximo: 1 milhão de Aurílios`;
-  irPara('intro', 4500); for (const p in J.jog) mandarEu(p); balao(sorteia(SILVIO.intro)); esperarFala(curralo('intro'));
+  irPara('intro', 4500); for (const p in J.jog) mandarEu(p); esperarFala(curralo('intro'));
 }
-function regras() { $('ctit').textContent = 'AS REGRAS'; $('csub').textContent = 'Acertou, sobe. Parou, leva tudo. Errou, leva a metade.'; irPara('regras', 6000); balao(SILVIO.regras[0]); esperarFala(curralo('regras')); }
+function regras() { $('ctit').textContent = 'AS REGRAS'; $('csub').textContent = 'Acertou, sobe. Parou, leva tudo. Errou, leva a metade. Quem cai vira plateia e disputa o troféu!'; irPara('regras', 6000); esperarFala(curralo('regras')); }
 function valendo() {
   J.proxima(); parcial = null; const d = J.degrau; som.tocar(d === 15 ? 'milhao' : 'tensao'); som.fx.valendo();
   som.carregar('q' + J.q.id); $('ctit').textContent = dinheiro(PREMIOS[d]); $('csub').textContent = d === 15 ? 'A PERGUNTA DO MILHÃO' : 'Aurílios';
   irPara('valendo', 2800); for (const p in J.jog) mandarEu(p);
-  if (d === 15) { balao(SILVIO.milhao[0]); esperarFala(curralo('milhao')); } else { balao('É com você, Curralo!'); esperarFala(curralo('valendo', d), 250); }
+  if (d === 15) esperarFala(curralo('milhao')); else esperarFala(curralo('valendo', d), 250);
 }
 let marcas;
 function pergunta() {
-  marcas = { posso: 0, tempo: 0, seg: 99 }; som.fx.pergunta(); irPara('pergunta', J.degrau === 15 ? 40000 : TEMPO); balao(sorteia(SILVIO.pergunta));
-  narrar('q' + J.q.id, 'Está lendo a pergunta...');
+  marcas = { posso: 0, tempo: 0, seg: 99 }; som.fx.pergunta(); irPara('pergunta', J.degrau === 15 ? 45000 : TEMPO);
+  narrar('q' + J.q.id, sorteia(BALAO));
 }
-function suspense() { som.cancelarFala(); som.fx.tambor(); irPara('suspense', 2600); balao(sorteia(SILVIO.revela)); esperarFala(curralo('revela'), 300); }
+function suspense() { som.cancelarFala(); som.fx.tambor(); irPara('suspense', 2600); esperarFala(curralo('revela'), 300); }
 function revela() {
   parcial = J.fechar(inicioPergunta); irPara('revela', 5200); for (const p in J.jog) mandarEu(p);
   const { certos: c, erros: e, pararam: s, milhao } = parcial, g = milhao.length ? 'ganhou' : c && !e && !s ? 'todos' : !c ? 'nenhum' : 'misto';
   if (c) { som.fx.certo(); setTimeout(som.fx.aplauso, 500); } else som.fx.errado(); if (milhao.length) { som.tocar('vitoria'); chuva(80); }
-  balao(sorteia(SILVIO[g])); setTimeout(() => J.fase === 'revela' && esperarFala(curralo(g), 900), 900); desenharGente();
+  setTimeout(() => J.fase === 'revela' && esperarFala(curralo(g), 900), 500); desenharGente();
 }
 function final(manual) {
   J.encerrar(); som.tocar('vitoria'); som.fx.aplauso(); const ninguem = J.degrau < 15 && !manual; irPara('fim', 0); for (const p in J.jog) mandarEu(p); desenharFinal(); chuva(40);
-  balao(sorteia(ninguem ? SILVIO.acabou : SILVIO.fim)); curralo(ninguem ? 'acabou' : 'fim'); if (ninguem) setTimeout(() => J.fase === 'fim' && (balao(SILVIO.fim[0]), curralo('fim')), 5500);
+  curralo(ninguem ? 'acabou' : 'fim'); if (ninguem) setTimeout(() => J.fase === 'fim' && curralo('fim'), 5500);
 }
 let inicioPergunta = 0;
 function avancar() {
@@ -126,7 +126,7 @@ setInterval(() => {
     if (resta > 11000) marcas.posso = 0;
     // o Curralo insistindo: "Posso perguntar?"
     const quando = [10000, 7300, 4700, 1900]; const k = marcas.posso;
-    if (!encurtou && k < 4 && resta <= quando[k]) { while (marcas.posso < 4 && resta <= quando[marcas.posso]) marcas.posso++; narrar('posso' + (marcas.posso - 1), VOZ.posso[marcas.posso - 1], marcas.posso > 2); if (marcas.posso === 2) balao(sorteia(SILVIO.tempo)); }
+    if (!encurtou && k < 4 && resta <= quando[k]) { while (marcas.posso < 4 && resta <= quando[marcas.posso]) marcas.posso++; narrar('posso' + (marcas.posso - 1), VOZ.posso[marcas.posso - 1], marcas.posso > 2); }
     if (!encurtou) {
       const l = J.lista(), vivos = l.filter(j => j.st === 'vivo'), plat = l.filter(j => j.st === 'plateia' && agora - j.visto < 12000);
       if (vivos.every(j => j.resp) && (plat.every(j => j.resp) || agora - inicio > 14000)) { encurtou = true; fim = Math.min(fim, agora + 900); publicar(true); }
@@ -187,9 +187,9 @@ let antes = 0, tl = 0;
 function quadro(ms) {
   requestAnimationFrame(quadro); if (ms - antes < 48) return; const dt = Math.min(.1, (ms - antes) / 1000); antes = ms; const t = ms / 1000;
   palco(g, 480, 270, t, J.fase !== 'lobby' && J.degrau === 15 && J.fase !== 'fim' ? 1 : 0);
-  const fala = ms < falandoAte, boca = fala ? [1, 0, 2, 1][Math.floor(ms / 110) % 4] : 0, festa = ['revela', 'fim', 'intro'].includes(J.fase) && (J.fase !== 'revela' || parcial?.certos);
+  const fala = som.falando() || ms < falandoAte, boca = fala ? [1, 0, 2, 1][Math.floor(ms / 110) % 4] : 0, festa = ['revela', 'fim', 'intro'].includes(J.fase) && (J.fase !== 'revela' || parcial?.certos);
   const braco = festa ? (J.fase === 'fim' || parcial?.milhao?.length ? 2 : 1) : J.fase === 'lobby' && Math.floor(t / 4) % 3 === 0 ? 1 : 0;
-  g.drawImage(silvio({ boca, olho: t % 3.7 < .14 ? 1 : 0, braco }), 8, 62 + (fala || festa ? Math.floor(t * 5) % 2 : 0));
+  g.drawImage(apresentador({ boca, olho: t % 3.7 < .14 ? 1 : 0, braco }), 8, 62 + (fala || festa ? Math.floor(t * 5) % 2 : 0));
   if (J.fase === 'fim' && t - tl > 1.2) { tl = t; chuva(5); }
   cai = cai.filter(c => c.y < 290); for (const c of cai) { c.y += c.v * dt; c.f += dt * 8; if (c.nota) { const x = Math.round(c.x + Math.sin(c.f) * 14), y = Math.round(c.y); g.fillStyle = '#1a1026'; g.fillRect(x - 1, y - 1, 16, 10); g.fillStyle = '#58b868'; g.fillRect(x, y, 14, 8); g.fillStyle = '#c8f0c0'; g.fillRect(x + 5, y + 2, 4, 4); } else g.drawImage(moedas[Math.floor(c.f) % 4], Math.round(c.x), Math.round(c.y), 16, 16); }
 }
@@ -198,12 +198,11 @@ requestAnimationFrame(quadro);
 // ---------- botões
 const endereco = new URL('./', location.href).href; $('codigo').textContent = sala; $('url').textContent = endereco.replace(/^https?:\/\//, '').replace(/\/$/, '');
 { const q = qrcode(0, 'M'); q.addData(endereco + '?s=' + sala); q.make(); $('qrimg').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-$('legimg').src = img('curralo');
 let mus = 1;
 $('bAbrir').onclick = () => {
   som.ligar(); aberto = true; mostra('abrir', false); document.documentElement.requestFullscreen?.().catch(() => {}); acordado();
   for (const k in VOZ) if (k !== 'valendo') VOZ[k].forEach((_, i) => setTimeout(() => som.carregar(k + i), 200 + i * 400)); VOZ.valendo.forEach((_, i) => setTimeout(() => som.carregar('valendo' + i), 3000 + i * 300));
-  if (['lobby', 'fim'].includes(J.fase)) { irLobby(); setTimeout(() => J.fase === 'lobby' && som.falar('lobby0'), 900); }
+  if (['lobby', 'fim'].includes(J.fase)) { irLobby(); setTimeout(() => J.fase === 'lobby' && curralo('lobby', 0), 900); }
   else { // voltou de uma página recarregada: refaz a pergunta em andamento
     marcas = { posso: 0, seg: 99 }; if (J.fase === 'revela' && J.acabou()) final(); else if (J.degrau < 0) valendo(); else { if (J.fase !== 'revela') { J.degrau--; } valendo(); } }
 };
@@ -216,6 +215,6 @@ $('bTela').onclick = () => document.fullscreenElement ? document.exitFullscreen(
 $('bFim').onclick = () => { if (!['lobby', 'fim'].includes(J.fase) && confirm('Encerrar a partida agora?')) { pausar(false); final(true); } };
 $('bZera').onclick = () => { if (confirm('Apagar todo o ranking da festa?')) { J.ranking = {}; guardar(); desenharGente(); publicar(); } };
 addEventListener('keydown', e => { if (e.target.tagName === 'BUTTON' && e.code !== 'ArrowRight') return; if (e.code === 'Space') { e.preventDefault(); if (J.fase === 'lobby' && aberto) comecar(); else pausar(!pausado); } if (e.code === 'ArrowRight') $('bPula').click(); });
-setInterval(() => { if (aberto && J.fase === 'lobby') { balao(sorteia(SILVIO.lobby)); if (Math.random() < .35) som.falar('lobby' + Math.floor(Math.random() * 3)); } }, 14000);
-telas(); balao(SILVIO.lobby[0]);
+setInterval(() => { if (aberto && J.fase === 'lobby') { if (Math.random() < .5) curralo('lobby'); else balao(sorteia(VOZ.lobby)); } }, 14000);
+telas(); balao(VOZ.lobby[3]);
 window.__midao = { J, rede, sala, get fim() { return fim; }, ELENCO };

@@ -89,5 +89,6 @@ export async function falar(k, aoFim = () => {}) {
   const s = ac.createBufferSource(); s.buffer = b; s.connect(voz); abaixar(true); s.start(); atual = s;
   s.onended = () => { if (atual === s) { atual = null; abaixar(false); } aoFim(); }; return b.duration;
 }
+export const falando = () => !!atual;
 export const cancelarFala = () => { pedido++; calar(); };
 export const pausarTudo = p => ac && (p ? ac.suspend() : ac.resume());
