@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @keyframes pulsa{50%{transform:scale(1.1)}}
 #perg{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:3em;line-height:1.12;font-weight:600;padding:.4em .8em;--e:.12em;position:relative}
 #selo{position:absolute;top:-.85em;left:1em;font-size:.42em;font-family:Titulo;font-weight:400;background:var(--ouro);color:var(--tinta);padding:.5em .7em .35em;box-shadow:0 0 0 .2em var(--tinta)}
-#alts{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+#alts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
 .alt{position:relative;display:flex;align-items:center;gap:.6em;min-height:3.5em;font-size:2em;line-height:1.05;font-weight:600;padding:.35em .6em;background:var(--roxo);box-shadow:inset 0 .12em 0 #8850d8,inset 0 -.15em 0 #2c1460,0 0 0 .13em var(--tinta)}
 .alt i{font:400 .95em Titulo;padding:.5em .45em .35em;color:#fff;background:var(--l);box-shadow:0 0 0 .13em var(--tinta)}
 .alt:nth-child(1){--l:var(--a)}.alt:nth-child(2){--l:var(--b)}.alt:nth-child(3){--l:var(--c)}.alt:nth-child(4){--l:var(--d)}
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 #auditorio .j em{position:absolute;top:-.5em;right:0;font:400 .85em Titulo;background:var(--verde);padding:.4em .35em .2em;box-shadow:0 0 0 .15em var(--tinta);z-index:1}#auditorio .j em.aj{background:var(--azul)}
 #auditorio .j.resp img{animation:pula .35s steps(2) 2}@keyframes pula{50%{transform:translateY(-8%)}}
 /* valendo e cartelas */
-#cartela{position:absolute;left:29%;width:67%;top:20%;text-align:center}#cartela .logo{font-size:6em;animation:entra .4s steps(6)}#cartela p{font-size:2.6em;font-weight:600;margin-top:.8em;text-shadow:.1em .1em 0 var(--tinta)}
+#cartela{position:absolute;left:29%;width:67%;top:20%;text-align:center}#cartela .logo{font-size:5.2em;animation:entra .4s steps(6)}#cartela p{font-size:2.6em;font-weight:600;margin-top:.8em;text-shadow:.1em .1em 0 var(--tinta)}
 @keyframes entra{from{transform:scale(1.35)}}
 /* final */
 #final{position:absolute;left:29%;right:4%;top:6.5%;bottom:29%;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr auto;gap:.9em 2.4em}
