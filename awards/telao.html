@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Midas Awards: telão</title>
+<link rel="icon" href="../icone.png"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="awards.css">
+</head>
+<body>
+<main id="tela">
+  <canvas id="palco" width="480" height="270"></canvas>
+  <div id="balao" role="status"></div>
+
+  <section id="lobby">
+    <div id="marca"><img class="tro" alt=""><h1 class="logo"><small>MIDAS</small>AWARDS</h1><img class="tro" alt=""></div>
+    <p id="chama"></p>
+    <div id="quem"></div>
+    <div id="comecar"><button class="bt" id="bComecar">COMEÇAR</button></div>
+    <div id="qr"><div id="qrimg"></div><b id="codigo"></b><span id="url"></span></div>
+  </section>
+
+  <section id="cartela" class="esc"><div id="csel"></div><div class="logo" id="ctit"></div><p id="csub"></p><button class="bt esc" id="cbt">VOTAR DE NOVO</button></section>
+
+  <section id="votacao" class="esc">
+    <div id="topo"><span id="vcat"></span><span id="tempo"></span></div>
+    <div id="indicados"></div>
+    <div id="urna"><div id="vbar"></div><span id="vtxt"></span></div>
+  </section>
+
+  <section id="envelope" class="esc"><p id="etit" class="titulo"></p><img id="eimg" alt=""><p class="titulo">E O MIDAS VAI PARA...</p></section>
+
+  <section id="vencedor" class="esc">
+    <p id="wcat" class="titulo"></p>
+    <div id="wfoto"></div>
+    <h2 id="wnome" class="logo"></h2><p id="wdes"></p>
+    <div id="wtop" class="cx"></div>
+    <button class="bt" id="bProx"></button>
+  </section>
+
+  <section id="final" class="esc"><h2 class="logo">OS VENCEDORES</h2><div id="galeria"></div></section>
+
+  <div id="auditorio" class="esc"></div>
+
+  <nav id="botoes"><button class="bt sec esc" id="bRefaz">Votar de novo</button><button class="bt sec" id="bPausa">Pausar</button><button class="bt sec" id="bPula">Avançar</button><button class="bt sec" id="bMus">Música</button><button class="bt sec" id="bTela">Tela cheia</button><button class="bt sec" id="bZera">Recomeçar do zero</button></nav>
+  <div id="rede" class="esc">Sem internet: tentando reconectar...</div>
+  <div id="pausa" class="esc"><div class="logo">INTERVALO</div><p>Vai buscar a cerveja. Essa eu pago.</p><button class="bt" id="bVolta" style="font-size:2em">Continuar</button></div>
+  <div id="abrir"><img class="tro" alt=""><h1 class="logo"><small>MIDAS</small>AWARDS</h1><button class="bt" id="bAbrir">Abrir a cerimônia</button><p>Esta é a tela da TV. A galera vota pelo celular, apontando a câmera para o código que vai aparecer aqui.</p></div>
+</main>
+<script src="../js/mqtt.min.js"></script>
+<script type="module" src="js/telao.js"></script>
+</body>
+</html>

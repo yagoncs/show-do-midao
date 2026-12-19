@@ -1,7 +1,8 @@
 # Gera a narração do Curralo pelo VoiceStudio (precisa estar aberto). Só gera o que falta.
+# Rodar na pasta do jogo. Para o Midas Awards: cd awards && python ../ferramentas/gerar_voz.py
 import json,subprocess,urllib.request,uuid,os,sys,re,unicodedata,difflib
 BASE='http://127.0.0.1:3900'; VOZ='2edc09f8'
-js="Promise.all([import('./js/perguntas.js'),import('./js/falas.js')]).then(([p,f])=>{const o={};for(const k in f.VOZ)f.VOZ[k].forEach((t,i)=>o[k+i]=t);p.PERGUNTAS.forEach(x=>o['q'+x.id]=x.f);console.log(JSON.stringify(o))})"
+js="Promise.all([import('./js/perguntas.js').catch(()=>({PERGUNTAS:[]})),import('./js/falas.js')]).then(([p,f])=>{const o={};for(const k in f.VOZ)f.VOZ[k].forEach((t,i)=>o[k+i]=f.falado?f.falado(t):t);p.PERGUNTAS.forEach(x=>o['q'+x.id]=x.f);console.log(JSON.stringify(o))})"
 itens=json.loads(subprocess.run(['node','-e',js],capture_output=True,encoding='utf8',check=True).stdout)
 def post(url,campos,arq=None):
     b=uuid.uuid4().hex; c=b''

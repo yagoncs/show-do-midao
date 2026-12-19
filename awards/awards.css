@@ -1,0 +1,32 @@
+/* Midas Awards: por cima do estilo do Show do Midão */
+:root{--noite:#0c0818;--roxo:#4a1424;--lilas:#a01828;--tinta:#120a18}
+.cx{background:#24121e}
+.bt.sec{box-shadow:inset 0 .18em 0 #8c2c44,inset 0 -.22em 0 #28081a,0 0 0 .18em var(--tinta)}
+#marca{position:absolute;left:28%;width:45%;top:7%;display:flex;align-items:center;justify-content:center;gap:1.6em}#marca img{height:13em}#lobby #marca .logo{position:static;width:auto;font-size:4.7em}
+#chama{top:33.5%}#quem{top:40%}
+#cartela{left:30%;width:65%;top:22%}#csel{font:400 1.5em Titulo;color:var(--papel);margin-bottom:1.6em;min-height:1em;text-shadow:.12em .12em 0 var(--tinta)}#cartela .bt{font:400 1.8em Titulo;margin-top:1.6em}
+#votacao{position:absolute;left:29.5%;width:66.5%;top:7%;height:71%;display:flex;flex-direction:column;gap:1em}
+#vcat{color:var(--ouro);font-size:1.35em;line-height:1.3}
+#indicados{flex:1;min-height:0;display:grid;grid-template-columns:repeat(8,1fr);gap:.9em .7em;align-content:center}
+.ind{background:#24121e;box-shadow:0 0 0 .18em var(--ouro2),0 0 0 .34em var(--tinta);text-align:center;padding:.5em .2em .3em;min-width:0}.ind img{width:74%;display:block;margin:auto}.ind span{display:block;font-size:1.22em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#indicados.poucos{grid-template-columns:repeat(4,1fr)}#indicados.poucos .ind img{width:60%}#indicados.poucos .ind span{font-size:1.9em}
+#indicados.duelo{display:flex;align-items:center;justify-content:center;gap:2.4em}.duelo .ind{width:22em;padding:1em;box-shadow:0 0 0 .35em var(--ouro),0 0 0 .7em var(--tinta)}.duelo .ind span{font-size:2.6em}.vs{font:400 5em Titulo;color:var(--vermelho);text-shadow:.08em .08em 0 var(--tinta)}
+#urna{position:relative;height:3.2em;background:var(--tinta);box-shadow:0 0 0 .2em var(--ouro2)}#vbar{position:absolute;inset:0 auto 0 0;width:0;background:var(--lilas);transition:width .3s steps(6)}#vtxt{position:absolute;inset:0;display:grid;place-items:center;font-size:1.8em;font-weight:600;text-shadow:.1em .1em 0 var(--tinta)}
+#envelope{position:absolute;left:30%;width:65%;top:12%;text-align:center}#envelope p{font-size:1.9em;text-shadow:.12em .12em 0 var(--tinta)}#etit{color:var(--ouro)}#eimg{width:32em;margin:2em 0;animation:envtreme .16s steps(2) infinite}@keyframes envtreme{50%{transform:translate(.25em,-.2em) rotate(.6deg)}}
+#vencedor{position:absolute;left:29.5%;width:66.5%;top:7%;height:71%;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr auto auto;gap:.6em 2.4em;align-items:center}
+#wcat{grid-column:1/3;text-align:center;font-size:2.3em;color:var(--papel);text-shadow:.12em .12em 0 var(--tinta)}
+#wfoto{display:flex;align-items:flex-end;justify-content:center;gap:1.2em}#wfoto .tr{height:13em}.quadro{background:radial-gradient(#8c6414,#3a1c10);box-shadow:0 0 0 .5em var(--ouro),0 0 0 .8em var(--ouro2),0 0 0 1.1em var(--tinta);padding:1em 1em 0;animation:entra .5s steps(7)}.quadro img{width:17em;display:block}#wfoto.varios .quadro img{width:8em}#wfoto.varios{gap:1.6em}
+#wnome{font-size:4em;font-weight:400;margin-top:.2em}#wdes{font-size:1.7em;text-align:center;min-height:1.2em}
+#wtop{grid-column:2;grid-row:2;padding:1em 1.1em;display:flex;flex-direction:column;gap:1em;--e:.22em}.barra{display:flex;align-items:center;gap:.7em}.barra img{height:4.2em}.barra div{flex:1;min-width:0}.barra span{font-size:1.6em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.barra u{display:block;height:1.1em;background:var(--tinta)}.barra i{display:block;height:100%;background:#8c5c68}.barra.ok i{background:var(--ouro)}.barra>b{font-size:2em;min-width:2.4em;text-align:right}
+#bProx{grid-column:2;grid-row:3/5;font:400 1.35em/1.4 Titulo;align-self:center}
+#final{left:29%;right:3%;top:6%;bottom:3%;display:block}#final h2{font-size:3em;margin-bottom:.45em}
+#galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:.95em 1.2em}.gan{display:flex;align-items:center;gap:.8em;background:#24121eee;box-shadow:0 0 0 .18em var(--ouro2),0 0 0 .34em var(--tinta);padding:.3em .8em;min-width:0;height:6.3em}.gan .fs{display:flex;flex:none}.gan img{height:5.6em}.gan .fs img+img{margin-left:-1.6em}.gan .tx{min-width:0;flex:1}.gan small{display:block;font-size:1.4em;color:var(--ouro);line-height:1.1}.gan b{display:block;font-size:2em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gan.top{grid-column:1/3;background:var(--ouro);color:var(--tinta);height:8.4em;justify-content:center;box-shadow:0 0 0 .25em #fff0a0,0 0 0 .5em var(--tinta)}.gan.top small{color:var(--tinta)}.gan.top img{height:7.6em}.gan.top .tx{flex:none}.gan.top b{font:400 2.3em Titulo;margin-top:.25em}
+#abrir{background:#0a0614ec}#abrir img{height:15em}#abrir .logo{font-size:6em}
+/* celular */
+.cel{background:#1c0e18}.cel .cx{background:#34141f}.fixo{background:linear-gradient(#1c0e1800,#1c0e18 30%)}.cab .n small{color:#e0b8a0}
+.taca{width:100px!important;margin:0 auto}.elenco button:disabled,.elenco button.ocup{opacity:.4}.elenco.dois{grid-template-columns:1fr 1fr}.elenco.dois img{max-width:130px}.elenco.dois button{font-size:20px;padding:14px 4px}
+.pq{flex-direction:column;gap:4px;min-height:0}.pq b{color:var(--ouro)}.pq span{font-size:18px;font-weight:400}
+.volta{background:none;text-decoration:underline;padding:10px;font-size:17px}.duplas{display:flex;justify-content:center;gap:8px}.duplas img{width:130px}
+#app .rk{padding:10px 12px;margin:4px 6px;--e:3px}.venc{display:flex;gap:10px;align-items:center;padding:5px 0}.venc img{height:42px}.venc small{display:block;font-size:14px;color:var(--ouro);line-height:1.1}.venc b{font-size:19px;line-height:1.1}
+#envelope.abriu img{animation:none}
